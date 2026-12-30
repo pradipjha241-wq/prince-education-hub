@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Education Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5ff;color:#172554}
+header{background:linear-gradient(120deg,#1746bd,#7145ce);color:white;padding:28px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:white;padding:20px;margin:15px 0;border-radius:17px;box-shadow:0 3px 14px #0000000c}
+button{background:#2454cf;color:white;border:0;padding:12px 17px;border-radius:10px;font-size:15px;cursor:pointer;margin:5px 3px}
+.option{display:block;width:100%;text-align:left;background:#eef2ff;color:#172554;margin:9px 0}
+.option:focus,.option.selected{background:#cbdafe}
+#result{font-weight:bold;margin-top:15px}
+footer{text-align:center;padding:25px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Prince Education Hub</h1>
+<p>Learn • Practice • Succeed</p>
+<p>Founder: Prince</p>
+</header>
+<main>
+<div class="card">
+<h2>Welcome Students!</h2>
+<p>अपनी पढ़ाई को आसान बनाइए।</p>
+<button onclick="showQuiz()">Start MCQ Quiz</button>
+<button onclick="showNotes()">Study Materials</button>
+</div>
+<div class="card" id="content">
+<h2>Our Learning Platform</h2>
+<p>Learn new things and practice every day.</p>
+</div>
+</main>
+<footer>© 2026 Prince Education Hub | Founder: Prince</footer>
+<script>
+const questions=[
+{q:"What is Ohm's Law?",o:["V = IR","V = I/R","R = VI","I = VR"],a:0},
+{q:"What is the unit of current?",o:["Volt","Ampere","Ohm","Watt"],a:1},
+{q:"What is the unit of resistance?",o:["Watt","Volt","Ohm","Ampere"],a:2},
+{q:"Which current changes direction periodically?",o:["DC","AC","Both","None"],a:1},
+{q:"What is the unit of power?",o:["Watt","Ohm","Volt","Ampere"],a:0}
+];
+let index=0,score=0,selected=-1,answers=[];
+function showQuiz(){
+index=0;score=0;answers=[];
+renderQuestion();
+}
+function renderQuestion(){
+selected=-1;
+let q=questions[index];
+document.getElementById("content").innerHTML=
+`<h2>Basic Electrical MCQ</h2>
+<p>Question ${index+1} of ${questions.length}</p>
+<h3>${q.q}</h3>
+<div id="opts"></div>
+<button onclick="nextQuestion()">Next Question →</button>`;
+q.o.forEach((v,i)=>{
+let b=document.createElement("button");
+b.className="option";b.textContent=""+String.fromCharCode(65+i)+". "+v;
+b.onclick=()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected")};
+document.getElementById("opts").appendChild(b);
+});
+}
+function nextQuestion(){
+if(selected===-1){alert("Please select an answer");return}
+answers[index]=selected;
+if(index<questions.length-1){index++;renderQuestion()}
+else{
+score=answers.reduce((s,a,i)=>s+(a===questions[i].a?1:0),0);
+document.getElementById("content").innerHTML=
+`<h2>Quiz Result 🎉</h2>
+<h3>Your Score: ${score}/${questions.length}</h3>
+<p>Correct: ${score}</p>
+<p>Wrong: ${questions.length-score}</p>
+<button onclick="showQuiz()">Restart Quiz</button>`;
+}
+}
+function showNotes(){
+document.getElementById("content").innerHTML=
+`<h2>Study Materials</h2>
+<p>📘 Basic Electrical Engineering</p>
+<p>📗 Mathematics</p>
+<p>📙 General Science</p>
+<p>Study notes will be added here.</p>
+<button onclick="showQuiz()">Start Quiz</button>`;
+}
+</script>
+</body>
+</html>
